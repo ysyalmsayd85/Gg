@@ -25,8 +25,8 @@ if ! command -v docker >/dev/null 2>&1 || ! docker info >/dev/null 2>&1; then
   warn "Docker daemon unavailable — monitoring stack cannot start."
 else
   log "Starting monitoring stack (Prometheus, Grafana, Loki, Pyroscope, node-exporter)"
-  docker compose -f docker-compose.audit.yml --profile monitoring up -d \
-    && ok "monitoring stack up" || warn "monitoring stack failed (see docker compose logs)"
+  docker compose -f docker-compose.audit.yml --profile monitoring --profile containers up -d \
+    && ok "monitoring stack up (incl. cAdvisor)" || warn "monitoring stack failed (see docker compose logs)"
 
   if [ "$WITH_SECURITY" = "1" ]; then
     log "Starting ZAP daemon (profile: security)"
