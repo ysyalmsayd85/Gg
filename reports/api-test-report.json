@@ -1,0 +1,1503 @@
+{
+  "agent": "api_testing",
+  "generated_at": "2026-11-28T19:41:06+00:00",
+  "api_base": "http://localhost:8000",
+  "endpoints_discovered": 194,
+  "tested": 81,
+  "skipped_write": 113,
+  "latency": {
+    "avg_ms": 8.6,
+    "p95_ms": 8.9,
+    "max_ms": 355.4
+  },
+  "results": [
+    {
+      "method": "GET",
+      "path": "/metrics",
+      "url": "http://localhost:8000/metrics",
+      "http_status": 401,
+      "latency_ms": 27.8,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/telegram",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/google",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/refresh",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/verify-email",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/resend-verification",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/link-email",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/export-data",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/forgot-password",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/reset-password",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/send",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/search",
+      "url": "http://localhost:8000/api/v1/books/search",
+      "http_status": 422,
+      "latency_ms": 5.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}",
+      "url": "http://localhost:8000/api/v1/books/1",
+      "http_status": 404,
+      "latency_ms": 7.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/license",
+      "url": "http://localhost:8000/api/v1/books/1/license",
+      "http_status": 404,
+      "latency_ms": 7.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/download",
+      "url": "http://localhost:8000/api/v1/books/1/download",
+      "http_status": 401,
+      "latency_ms": 3.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/download-file",
+      "url": "http://localhost:8000/api/v1/books/1/download-file",
+      "http_status": 401,
+      "latency_ms": 4.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/authors",
+      "url": "http://localhost:8000/api/v1/authors",
+      "http_status": 200,
+      "latency_ms": 25.7,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/authors/{author_id}",
+      "url": "http://localhost:8000/api/v1/authors/1",
+      "http_status": 404,
+      "latency_ms": 12.0,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/categories",
+      "url": "http://localhost:8000/api/v1/categories",
+      "http_status": 200,
+      "latency_ms": 8.9,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests",
+      "url": "http://localhost:8000/api/v1/requests",
+      "http_status": 401,
+      "latency_ms": 4.1,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/{request_id}",
+      "url": "http://localhost:8000/api/v1/requests/1",
+      "http_status": 401,
+      "latency_ms": 3.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/requests/{request_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions",
+      "url": "http://localhost:8000/api/v1/sessions",
+      "http_status": 401,
+      "latency_ms": 3.6,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/sessions",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/sessions/{session_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me",
+      "url": "http://localhost:8000/api/v1/users/me",
+      "http_status": 401,
+      "latency_ms": 4.3,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/me",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/profile",
+      "url": "http://localhost:8000/api/v1/users/me/profile",
+      "http_status": 401,
+      "latency_ms": 3.3,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/me/profile",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/stats",
+      "url": "http://localhost:8000/api/v1/users/me/stats",
+      "http_status": 401,
+      "latency_ms": 4.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/activity",
+      "url": "http://localhost:8000/api/v1/users/me/activity",
+      "http_status": 401,
+      "latency_ms": 3.2,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/me/password",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/email/change",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/email/confirm",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/2fa/setup",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/2fa/verify",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/2fa/disable",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/avatar",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/login-history",
+      "url": "http://localhost:8000/api/v1/users/me/login-history",
+      "http_status": 401,
+      "latency_ms": 3.3,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/preferences",
+      "url": "http://localhost:8000/api/v1/users/me/preferences",
+      "http_status": 401,
+      "latency_ms": 3.8,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/me/preferences",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/saved-books",
+      "url": "http://localhost:8000/api/v1/users/me/saved-books",
+      "http_status": 401,
+      "latency_ms": 3.3,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/saved-books/{book_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/me/saved-books/{book_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/collections",
+      "url": "http://localhost:8000/api/v1/users/me/collections",
+      "http_status": 401,
+      "latency_ms": 3.9,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/collections",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/me/collections/{collection_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/me/collections/{collection_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/collections/{collection_id}/books",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/me/collections/{collection_id}/books/{book_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/recently-viewed",
+      "url": "http://localhost:8000/api/v1/users/me/recently-viewed",
+      "http_status": 401,
+      "latency_ms": 3.6,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/recently-viewed",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/books/upload-urls",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/books/ingest",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/books/ingest-jobs",
+      "url": "http://localhost:8000/api/v1/admin/books/ingest-jobs",
+      "http_status": 401,
+      "latency_ms": 3.2,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/books/ingest-jobs/{job_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/admin/books/ingest-jobs/{job_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/books/ingest-jobs/{job_id}/retry",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/books/{book_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/admin/books/{book_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/stats",
+      "url": "http://localhost:8000/api/v1/admin/stats",
+      "http_status": 401,
+      "latency_ms": 3.1,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/audit-log",
+      "url": "http://localhost:8000/api/v1/admin/audit-log",
+      "http_status": 401,
+      "latency_ms": 3.5,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "url": "http://localhost:8000/api/v1/admin/users",
+      "http_status": 401,
+      "latency_ms": 355.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/toggle-status",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/toggle-admin",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/admin-users",
+      "url": "http://localhost:8000/api/v1/admin/admin-users",
+      "http_status": 401,
+      "latency_ms": 3.7,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/admin-users/grant",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/admin-users/revoke",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/requests",
+      "url": "http://localhost:8000/api/v1/admin/requests",
+      "http_status": 401,
+      "latency_ms": 3.6,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/requests/{request_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/health",
+      "url": "http://localhost:8000/api/v1/admin/system/health",
+      "http_status": 401,
+      "latency_ms": 3.2,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/metrics",
+      "url": "http://localhost:8000/api/v1/admin/system/metrics",
+      "http_status": 401,
+      "latency_ms": 4.2,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/config",
+      "url": "http://localhost:8000/api/v1/admin/system/config",
+      "http_status": 401,
+      "latency_ms": 3.3,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/cache",
+      "url": "http://localhost:8000/api/v1/admin/system/cache",
+      "http_status": 401,
+      "latency_ms": 3.3,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/cache/flush",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/cache/flush-pattern",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/jobs",
+      "url": "http://localhost:8000/api/v1/admin/system/jobs",
+      "http_status": 401,
+      "latency_ms": 4.0,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/audit-stats",
+      "url": "http://localhost:8000/api/v1/admin/system/audit-stats",
+      "http_status": 401,
+      "latency_ms": 3.2,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/ingestion-stats",
+      "url": "http://localhost:8000/api/v1/admin/system/ingestion-stats",
+      "http_status": 401,
+      "latency_ms": 3.6,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/maintenance/purge-failed-jobs",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/maintenance/cleanup-sessions",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/maintenance/vacuum-db",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/maintenance/rebuild-search-index",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/storage",
+      "url": "http://localhost:8000/api/v1/admin/system/storage",
+      "http_status": 401,
+      "latency_ms": 4.1,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/services",
+      "url": "http://localhost:8000/api/v1/admin/system/services",
+      "http_status": 401,
+      "latency_ms": 3.3,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/services/{service_name}/toggle",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/stats-overview",
+      "url": "http://localhost:8000/api/v1/admin/system/stats-overview",
+      "http_status": 401,
+      "latency_ms": 3.6,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/monitoring/rules",
+      "url": "http://localhost:8000/api/v1/admin/system/monitoring/rules",
+      "http_status": 401,
+      "latency_ms": 3.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/monitoring/rules",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/admin/system/monitoring/rules/{rule_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/monitoring/alerts",
+      "url": "http://localhost:8000/api/v1/admin/system/monitoring/alerts",
+      "http_status": 401,
+      "latency_ms": 3.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/reports/types",
+      "url": "http://localhost:8000/api/v1/admin/system/reports/types",
+      "http_status": 401,
+      "latency_ms": 3.2,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/reports/generate",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/users/presence",
+      "url": "http://localhost:8000/api/v1/admin/system/users/presence",
+      "http_status": 401,
+      "latency_ms": 3.3,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/queue",
+      "url": "http://localhost:8000/api/v1/admin/system/queue",
+      "http_status": 401,
+      "latency_ms": 3.9,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/admin-room/permissions",
+      "url": "http://localhost:8000/api/v1/admin/system/admin-room/permissions",
+      "http_status": 429,
+      "latency_ms": 2.8,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/admin-room/assign",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/admin-room/revoke",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/admin-room/audit",
+      "url": "http://localhost:8000/api/v1/admin/system/admin-room/audit",
+      "http_status": 429,
+      "latency_ms": 3.0,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/backup/status",
+      "url": "http://localhost:8000/api/v1/admin/system/backup/status",
+      "http_status": 429,
+      "latency_ms": 2.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/backup/create",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/backup/restore/{backup_name}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/backup/toggle-auto",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/backup/download/{backup_name}",
+      "url": "http://localhost:8000/api/v1/admin/system/backup/download/1",
+      "http_status": 429,
+      "latency_ms": 3.2,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/roles",
+      "url": "http://localhost:8000/api/v1/roles",
+      "http_status": 429,
+      "latency_ms": 5.7,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/roles/assign",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/roles/revoke",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/roles/permissions",
+      "url": "http://localhost:8000/api/v1/roles/permissions",
+      "http_status": 429,
+      "latency_ms": 4.9,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/api-keys",
+      "url": "http://localhost:8000/api/v1/api-keys",
+      "http_status": 429,
+      "latency_ms": 5.2,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/api-keys",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/api-keys/{key_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/bookmarks",
+      "url": "http://localhost:8000/api/v1/books/1/bookmarks",
+      "http_status": 429,
+      "latency_ms": 4.2,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/books/{book_id}/bookmarks",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/books/{book_id}/bookmarks/{bookmark_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/notes",
+      "url": "http://localhost:8000/api/v1/books/1/notes",
+      "http_status": 429,
+      "latency_ms": 3.8,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/books/{book_id}/notes",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/books/{book_id}/notes/{note_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/content",
+      "url": "http://localhost:8000/api/v1/books/1/content",
+      "http_status": 429,
+      "latency_ms": 2.5,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/reading-progress",
+      "url": "http://localhost:8000/api/v1/books/1/reading-progress",
+      "http_status": 429,
+      "latency_ms": 2.6,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/books/{book_id}/reading-progress",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/reading-progress/{book_id}",
+      "url": "http://localhost:8000/api/v1/users/me/reading-progress/1",
+      "http_status": 429,
+      "latency_ms": 2.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/me/reading-progress/{book_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/reading-progress",
+      "url": "http://localhost:8000/api/v1/users/me/reading-progress",
+      "http_status": 429,
+      "latency_ms": 2.9,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/recommendations",
+      "url": "http://localhost:8000/api/v1/recommendations",
+      "http_status": 429,
+      "latency_ms": 2.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/reviews",
+      "url": "http://localhost:8000/api/v1/books/1/reviews",
+      "http_status": 429,
+      "latency_ms": 3.7,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reviews",
+      "url": "http://localhost:8000/api/v1/reviews",
+      "http_status": 429,
+      "latency_ms": 2.7,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/reviews",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/reviews/{review_id}/helpful",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/reviews/{review_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/discover",
+      "url": "http://localhost:8000/api/v1/discover",
+      "http_status": 429,
+      "latency_ms": 2.5,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/notifications",
+      "url": "http://localhost:8000/api/v1/users/me/notifications",
+      "http_status": 429,
+      "latency_ms": 2.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/notifications/{notification_id}/read",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/notifications/read-all",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/me/notifications/{notification_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/notification-preferences",
+      "url": "http://localhost:8000/api/v1/users/me/notification-preferences",
+      "http_status": 429,
+      "latency_ms": 2.8,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/me/notification-preferences",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/offline/downloads",
+      "url": "http://localhost:8000/api/v1/offline/downloads",
+      "http_status": 429,
+      "latency_ms": 2.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/offline/downloads/{book_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/offline/downloads/{book_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/offline/downloads/{book_id}/open",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/send",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/images/upload",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/chat/history",
+      "url": "http://localhost:8000/api/v1/chat/history",
+      "http_status": 429,
+      "latency_ms": 2.5,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/chat/history",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/chat/conversations",
+      "url": "http://localhost:8000/api/v1/chat/conversations",
+      "http_status": 429,
+      "latency_ms": 2.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/conversations",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/chat/conversations/{conversation_id}/rename",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{conversation_id}/pin",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{conversation_id}/archive",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/chat/conversations/{conversation_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/messages/{message_id}/react",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/chat/messages/{message_id}/react",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/chat/messages/{message_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/chat/messages/{message_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/regenerate",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/gamification",
+      "url": "http://localhost:8000/api/v1/users/me/gamification",
+      "http_status": 429,
+      "latency_ms": 2.6,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/gamification/checkin",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/gamification/checkins",
+      "url": "http://localhost:8000/api/v1/users/me/gamification/checkins",
+      "http_status": 429,
+      "latency_ms": 2.8,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/books/{book_id}/report",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/library/upload-url",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/library/submit",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/library/submissions",
+      "url": "http://localhost:8000/api/v1/library/submissions",
+      "http_status": 429,
+      "latency_ms": 2.5,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/content-reports",
+      "url": "http://localhost:8000/api/v1/admin/content-reports",
+      "http_status": 429,
+      "latency_ms": 2.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/content-reports/{report_id}/resolve",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/submissions",
+      "url": "http://localhost:8000/api/v1/admin/submissions",
+      "http_status": 429,
+      "latency_ms": 3.2,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/submissions/{submission_id}/review",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/reviews/{review_id}/report",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reports",
+      "url": "http://localhost:8000/api/v1/reports",
+      "http_status": 429,
+      "latency_ms": 2.6,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/billing/tiers",
+      "url": "http://localhost:8000/api/v1/billing/tiers",
+      "http_status": 429,
+      "latency_ms": 2.5,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/billing/select",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/billing/current",
+      "url": "http://localhost:8000/api/v1/billing/current",
+      "http_status": 429,
+      "latency_ms": 2.8,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/billing/checkout",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/billing/history",
+      "url": "http://localhost:8000/api/v1/billing/history",
+      "http_status": 429,
+      "latency_ms": 3.0,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/billing/webhook",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/translate",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vocabulary/stats",
+      "url": "http://localhost:8000/api/v1/vocabulary/stats",
+      "http_status": 429,
+      "latency_ms": 2.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vocabulary/review/due",
+      "url": "http://localhost:8000/api/v1/vocabulary/review/due",
+      "http_status": 429,
+      "latency_ms": 2.5,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vocabulary/review",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vocabulary/import",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vocabulary",
+      "url": "http://localhost:8000/api/v1/vocabulary",
+      "http_status": 429,
+      "latency_ms": 2.4,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vocabulary",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vocabulary/{word_id}",
+      "url": "http://localhost:8000/api/v1/vocabulary/1",
+      "http_status": 429,
+      "latency_ms": 2.8,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/vocabulary/{word_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/vocabulary/{word_id}",
+      "status": "skipped",
+      "reason": "write method disabled (set ALLOW_WRITE_REQUESTS=1)"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "url": "http://localhost:8000/health",
+      "http_status": 200,
+      "latency_ms": 3.3,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "url": "http://localhost:8000/health/ready",
+      "http_status": 200,
+      "latency_ms": 8.3,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/health/deep",
+      "url": "http://localhost:8000/health/deep",
+      "http_status": 200,
+      "latency_ms": 5.0,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "url": "http://localhost:8000/",
+      "http_status": 200,
+      "latency_ms": 3.6,
+      "ok": true,
+      "json_valid": true,
+      "error": null
+    }
+  ]
+}

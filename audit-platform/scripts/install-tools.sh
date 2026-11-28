@@ -62,6 +62,10 @@ if command -v npm >/dev/null 2>&1; then
     && ok "npm dependencies installed" || fail "npm install (see /tmp/audit-npm.log)"
   ( cd "$ROOT" && npx playwright install chromium >/tmp/audit-pw.log 2>&1 ) \
     && ok "Chromium installed" || warn "Chromium install issue (see /tmp/audit-pw.log)"
+  # @playwright/mcp pulls a newer playwright-core than @playwright/test; install
+  # that revision too so the browser runner (which imports playwright) can launch.
+  ( cd "$ROOT" && node node_modules/playwright/cli.js install chromium >>/tmp/audit-pw.log 2>&1 ) \
+    && ok "Playwright core Chromium installed" || warn "Playwright core Chromium issue (see /tmp/audit-pw.log)"
   # Playwright MCP uses the Chrome channel by default; install it so MCP can launch.
   ( cd "$ROOT" && npx playwright install chrome >>/tmp/audit-pw.log 2>&1 ) \
     && ok "Chrome channel installed (for Playwright MCP)" || warn "Chrome channel install issue (see /tmp/audit-pw.log)"

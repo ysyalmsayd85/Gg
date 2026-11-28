@@ -5,7 +5,7 @@ import { Rate } from 'k6/metrics';
 // Soak test. MUST NOT be run without ALLOW_HEAVY_LOAD=1.
 const errorRate = new Rate('errors');
 const BASE = __ENV.BASE_URL || 'http://localhost:8000';
-const VUS = Number(__ENV.K6_VUS || 5);
+const VUS = Number(__ENV.K6_SOAK_VUS || 5);
 const DURATION = __ENV.K6_SOAK_DURATION || '5m';
 const PATHS = (__ENV.K6_PATHS || '/health/ready,/api/v1/books').split(',');
 

@@ -11,7 +11,8 @@ for pidfile in logs/backend-api.pid logs/frontend.pid; do
     PID="$(cat "$pidfile" 2>/dev/null || true)"
     if [ -n "${PID:-}" ] && kill -0 "$PID" 2>/dev/null; then
       log "Stopping $(basename "$pidfile" .pid) (pid $PID)"
-      kill "$PID" 2>/dev/null || true
+      # The launcher uses setsid, so PID is the process-group leader.
+      kill -- -"$PID" 2>/dev/null || kill "$PID" 2>/dev/null || true
     fi
     rm -f "$pidfile"
   fi
@@ -23,7 +24,10 @@ if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
     2>/dev/null || true
   BE="$ROOT/../Bayan-backend-main"
   if [ -f "$ROOT/config/.env.audit" ]; then
-    ( cd "$BE" && docker compose --env-file "$ROOT/config/.env.audit" stop postgres redis 2>/dev/null ) || true
+    ( cd "$BE" && docker compose \
+        -f docker-compose.yml \
+        -f "$ROOT/docker/backend-infra.override.yml" \
+        --env-file "$ROOT/config/.env.audit" stop postgres redis 2>/dev/null ) || true
   fi
 fi
 

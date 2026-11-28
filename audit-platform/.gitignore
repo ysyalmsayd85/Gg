@@ -12,3 +12,6 @@ dashboards/data.js
 test-results/
 playwright-report/
 .playwright-mcp/
+
+# Generated audit outputs (canonical deliverables live in ../reports)
+reports/

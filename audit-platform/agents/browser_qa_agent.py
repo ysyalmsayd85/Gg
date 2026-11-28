@@ -60,6 +60,8 @@ class BrowserQAAgent(BaseAgent):
                     "title": r.get("title"),
                     "console_errors": len(r.get("consoleErrors", [])),
                     "page_errors": len(r.get("pageErrors", [])),
+                    "hydration_warnings": len(r.get("warnings", [])),
+                    "expected_auth_probes": len(r.get("expectedAuthProbes", [])),
                     "failed_requests": len(r.get("failedRequests", [])),
                     "screenshot": r.get("screenshot"),
                     "error": r.get("error"),
@@ -73,6 +75,8 @@ class BrowserQAAgent(BaseAgent):
             "pages_tested": data.get("pagesTested", 0),
             "passed": data.get("passed", 0),
             "failed": data.get("failed", 0),
+            "hydration_warnings": data.get("hydrationWarnings", 0),
+            "expected_auth_probes": data.get("expectedAuthProbes", 0),
             "dynamic_routes_skipped": data.get("dynamicRoutesSkipped", []),
             "findings": findings,
         }
@@ -83,7 +87,8 @@ class BrowserQAAgent(BaseAgent):
 
         self.result.status = "pass" if report["pages_tested"] else "blocked"
         self.result.summary = (
-            f"Tested {report['pages_tested']} pages: {report['passed']} pass, {report['failed']} fail."
+            f"Tested {report['pages_tested']} pages: {report['passed']} pass, {report['failed']} fail, "
+            f"{report['hydration_warnings']} hydration warnings."
         )
         self.result.metrics = {
             "pages_tested": report["pages_tested"],

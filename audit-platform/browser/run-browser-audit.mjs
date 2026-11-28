@@ -54,17 +54,48 @@ for (const r of staticRoutes) {
   const page = await context.newPage();
   const consoleErrors = [];
   const pageErrors = [];
+  const warnings = [];
   const failedRequests = [];
   const responses = [];
+  const expectedAuthProbes = [];
+  // Hydration mismatches are recorded as warnings, not hard failures: they are
+  // noisy in `next dev` and are reported separately rather than hiding the page.
+  const isHydration = (text) => /hydrat/i.test(String(text));
   page.on('console', (msg) => {
-    if (msg.type() === 'error') consoleErrors.push(msg.text().slice(0, 500));
+    if (msg.type() !== 'error') return;
+    const text = msg.text().slice(0, 500);
+    const locUrl = String(msg.location?.()?.url || '');
+    if (isHydration(text)) {
+      warnings.push(text);
+      return;
+    }
+    // Chromium logs a console error for each failed network resource. An
+    // anonymous session legitimately gets 401/403 from the auth probes, so do
+    // not count that as a page failure.
+    if (
+      /Failed to load resource/i.test(text) &&
+      /\/api\/v1\/auth\/(refresh|me)\b/.test(locUrl)
+    ) {
+      warnings.push(`expected-auth-probe: ${text}`);
+      return;
+    }
+    consoleErrors.push(text);
   });
-  page.on('pageerror', (err) => pageErrors.push(String(err).slice(0, 500)));
+  page.on('pageerror', (err) => {
+    const text = String(err).slice(0, 500);
+    if (isHydration(text)) warnings.push(text);
+    else pageErrors.push(text);
+  });
   page.on('requestfailed', (req) =>
     failedRequests.push({ url: req.url().slice(0, 300), error: req.failure()?.errorText }),
   );
   page.on('response', (resp) => {
-    if (resp.status() >= 400) responses.push({ url: resp.url().slice(0, 300), status: resp.status() });
+    if (resp.status() < 400) return;
+    const url = resp.url().slice(0, 300);
+    // An anonymous session is expected to get 401/403 from the auth probes.
+    const isAuthProbe = /\/api\/v1\/auth\/(refresh|me)\b/.test(url) && [401, 403].includes(resp.status());
+    if (isAuthProbe) expectedAuthProbes.push({ url, status: resp.status() });
+    else responses.push({ url, status: resp.status() });
   });
 
   const url = new URL(r.route, baseURL).toString();
@@ -81,13 +112,17 @@ for (const r of staticRoutes) {
     entry.screenshot = path.relative(platform, shot);
     entry.consoleErrors = consoleErrors;
     entry.pageErrors = pageErrors;
+    entry.warnings = warnings;
     entry.failedRequests = failedRequests;
     entry.httpErrors = responses;
+    entry.expectedAuthProbes = expectedAuthProbes;
     entry.ok = !(pageErrors.length || consoleErrors.length || failedRequests.length || (entry.status && entry.status >= 400));
   } catch (err) {
     entry.error = String(err).slice(0, 500);
     entry.consoleErrors = consoleErrors;
+    entry.warnings = warnings;
     entry.failedRequests = failedRequests;
+    entry.expectedAuthProbes = expectedAuthProbes;
     entry.ok = false;
   }
   results.push(entry);
@@ -104,6 +139,8 @@ const summary = {
   pagesTested: results.length,
   passed: results.filter((x) => x.ok).length,
   failed: results.filter((x) => !x.ok).length,
+  hydrationWarnings: results.reduce((n, x) => n + (x.warnings?.length || 0), 0),
+  expectedAuthProbes: results.reduce((n, x) => n + (x.expectedAuthProbes?.length || 0), 0),
   dynamicRoutesSkipped: dynamicRoutes,
   results,
 };

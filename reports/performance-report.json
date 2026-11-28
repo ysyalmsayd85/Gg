@@ -1,0 +1,25 @@
+{
+  "agent": "performance",
+  "generated_at": "2026-11-28T19:42:51+00:00",
+  "api_base": "http://localhost:8000",
+  "heavy_load_approved": false,
+  "max_virtual_users": 25,
+  "scenarios": [
+    {
+      "scenario": "load-test.js",
+      "exit_ok": true,
+      "avg_ms": 5.414059938405794,
+      "min_ms": 1.979674,
+      "max_ms": 20.990529,
+      "p50_ms": 4.004544,
+      "p90_ms": 9.6062585,
+      "p95_ms": 10.91343675,
+      "p99_ms": 16.7940595,
+      "requests": 276,
+      "rps": 6.850567722240155,
+      "error_rate": 0,
+      "throttled_rate": 0.532608695652174
+    }
+  ],
+  "note": "Only the light load scenario ran. Stress/spike/soak require ALLOW_HEAVY_LOAD=1 and explicit approval."
+}

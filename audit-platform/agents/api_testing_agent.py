@@ -109,7 +109,7 @@ class APITestingAgent(BaseAgent):
             "api_base": api_base,
             "endpoints_discovered": len(operations),
             "tested": len(tested),
-            "skipped_write": len([r for r in results if r["status"] == "skipped"]),
+            "skipped_write": len([r for r in results if r.get("status") == "skipped"]),
             "latency": {
                 "avg_ms": round(statistics.mean(latencies), 1) if latencies else None,
                 "p95_ms": p95 if latencies else None,

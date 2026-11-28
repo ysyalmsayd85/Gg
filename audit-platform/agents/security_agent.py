@@ -49,8 +49,8 @@ class SecurityAgent(BaseAgent):
             cmd = [
                 "docker", "exec", self.config["tools"]["zap_container"],
                 "zap-baseline.py", "-t", target,
-                "-J", "/zap/wrk/zap-baseline.json",
-                "-r", "/zap/wrk/zap-baseline.html", "-I",
+                "-J", "zap-baseline.json",
+                "-r", "zap-baseline.html", "-I",
             ]
         else:
             cmd = [
@@ -59,8 +59,8 @@ class SecurityAgent(BaseAgent):
                 "--network", "host",
                 self.ZAP_IMAGE,
                 "zap-baseline.py", "-t", target,
-                "-J", "/zap/wrk/zap-baseline.json",
-                "-r", "/zap/wrk/zap-baseline.html", "-I",
+                "-J", "zap-baseline.json",
+                "-r", "zap-baseline.html", "-I",
             ]
         if active:
             cmd.append("-j")  # spider + passive; active attack rules still require explicit config

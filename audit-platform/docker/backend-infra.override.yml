@@ -1,0 +1,10 @@
+# Audit-only override: publish the backend's internal Postgres/Redis ports to
+# localhost so the isolated host-run API (uv) can reach them. Does NOT modify
+# the application's own compose file.
+services:
+  postgres:
+    ports:
+      - "5432:5432"
+  redis:
+    ports:
+      - "6379:6379"

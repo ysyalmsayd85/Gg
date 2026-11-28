@@ -44,22 +44,40 @@ if [ "$WITH_APP" = "1" ]; then
   fi
   BE="$ROOT/../Bayan-backend-main"
   if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
-    log "PostgreSQL + Redis (isolated)"
-    ( cd "$BE" && docker compose --env-file "$ENV_FILE" up -d postgres redis ) \
+    log "PostgreSQL + Redis (isolated, host ports published via audit override)"
+    ( cd "$BE" && docker compose \
+        -f docker-compose.yml \
+        -f "$ROOT/docker/backend-infra.override.yml" \
+        --env-file "$ENV_FILE" up -d postgres redis ) \
       && ok "postgres + redis up" || warn "postgres/redis failed"
   fi
   if command -v uv >/dev/null 2>&1; then
+    if [ ! -x "$BE/.venv/bin/python" ]; then
+      log "Creating backend venv (uv sync)"
+      ( cd "$BE" && { [ -x /usr/bin/python3.12 ] && uv sync --python /usr/bin/python3.12 --frozen || uv sync --frozen; } ) \
+        && ok "backend venv ready" || warn "backend venv sync failed"
+    fi
     log "Backend API (:8000) via uv"
     ( cd "$BE" && set -a && . "$ENV_FILE" && set +a && \
-      nohup uv run python -m entrypoints.api_main >"$ROOT/logs/backend-api.log" 2>&1 & echo $! >"$ROOT/logs/backend-api.pid" ) \
+      setsid bash -c 'exec uv run python -m entrypoints.api_main' </dev/null \
+        >"$ROOT/logs/backend-api.log" 2>&1 & echo $! >"$ROOT/logs/backend-api.pid" ) \
       && ok "backend launch requested (logs/backend-api.log)" || warn "backend launch failed"
   else
     warn "uv missing — backend not started (run scripts/install-tools.sh)"
   fi
   FE="$ROOT/../Bayan-frontend-main"
+  if [ ! -d "$FE/node_modules" ] && command -v pnpm >/dev/null 2>&1; then
+    log "Installing frontend dependencies (pnpm)"
+    ( cd "$FE" && pnpm install --frozen-lockfile ) && ok "frontend deps installed" || warn "pnpm install failed"
+  fi
+  if [ ! -f "$FE/.env.local" ] && [ -f "$FE/.env.example" ]; then
+    cp "$FE/.env.example" "$FE/.env.local"
+    warn "created $FE/.env.local from .env.example"
+  fi
   if [ -d "$FE/node_modules" ]; then
     log "Frontend (:3000) via pnpm dev"
-    ( cd "$FE" && nohup pnpm dev >"$ROOT/logs/frontend.log" 2>&1 & echo $! >"$ROOT/logs/frontend.pid" ) \
+    ( cd "$FE" && setsid bash -c 'exec pnpm dev' </dev/null \
+        >"$ROOT/logs/frontend.log" 2>&1 & echo $! >"$ROOT/logs/frontend.pid" ) \
       && ok "frontend launch requested (logs/frontend.log)" || warn "frontend launch failed"
   else
     warn "frontend node_modules missing — run 'pnpm install' in Bayan-frontend-main to start it"

@@ -19,27 +19,41 @@ class PerformanceAgent(BaseAgent):
         except Exception:  # noqa: BLE001
             return {}
         metrics = data.get("metrics", {})
-        dur = metrics.get("http_req_duration", {}).get("values", {})
-        reqs = metrics.get("http_reqs", {}).get("values", {})
-        failed = metrics.get("http_req_failed", {}).get("values", {})
+
+        def vals(name: str) -> dict:
+            entry = metrics.get(name, {})
+            # k6 --summary-export writes flat metric objects; older/alternate
+            # formats nest them under "values". Support both.
+            return entry.get("values", entry) if isinstance(entry, dict) else {}
+
+        dur = vals("http_req_duration")
+        reqs = vals("http_reqs")
+        failed = vals("http_req_failed")
         return {
             "avg_ms": dur.get("avg"),
             "min_ms": dur.get("min"),
             "max_ms": dur.get("max"),
-            "p50_ms": dur.get("p(50)"),
+            "p50_ms": dur.get("p(50)", dur.get("med")),
             "p90_ms": dur.get("p(90)"),
             "p95_ms": dur.get("p(95)"),
             "p99_ms": dur.get("p(99)"),
             "requests": reqs.get("count"),
             "rps": reqs.get("rate"),
-            "error_rate": failed.get("rate"),
+            "error_rate": failed.get("rate", failed.get("value")),
+            "throttled_rate": vals("throttled").get("rate", vals("throttled").get("value")),
         }
 
     def _run_scenario(self, script: str, env: dict[str, str], timeout: int) -> dict:
         import os
 
         summary = self.root / "raw" / f"k6-{script.replace('.js', '')}-summary.json"
-        cmd = [self.which("k6") or "k6", "run", "--summary-export", str(summary), f"performance/{script}"]
+        cmd = [
+            self.which("k6") or "k6",
+            "run",
+            "--summary-export", str(summary),
+            "--summary-trend-stats", "avg,min,med,max,p(50),p(90),p(95),p(99)",
+            f"performance/{script}",
+        ]
         old = {k: os.environ.get(k) for k in env}
         os.environ.update(env)
         try:
@@ -81,7 +95,7 @@ class PerformanceAgent(BaseAgent):
         scenarios.append(
             self._run_scenario(
                 "load-test.js",
-                {**base_env, "K6_VUS": "1,5" if not heavy else "1,5,10,25"},
+                {**base_env, "K6_STAGE_VUS": "1,5" if not heavy else "1,5,10,25"},
                 timeout=900,
             )
         )
@@ -112,7 +126,8 @@ class PerformanceAgent(BaseAgent):
         self.result.status = "pass" if load.get("exit_ok") else "fail"
         self.result.summary = (
             f"Load test: {load.get('requests')} reqs, {load.get('rps')} rps, "
-            f"p95 {load.get('p95_ms')} ms, error rate {load.get('error_rate')}. "
+            f"p95 {load.get('p95_ms')} ms, 5xx/network error rate {load.get('error_rate')}, "
+            f"429 throttle rate {load.get('throttled_rate')}. "
             f"Heavy suite {'ran' if heavy else 'gated'}."
         )
         self.result.metrics = load

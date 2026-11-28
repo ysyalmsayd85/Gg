@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-11-28T19:40:33+00:00",
+  "status": "discovered",
+  "frameworks": {
+    "frontend": {
+      "name": "bayan-library",
+      "framework": "Next.js 16.3.3",
+      "react": "^19",
+      "typescript": "5.7.3",
+      "package_manager": "pnpm",
+      "dependency_count": 48,
+      "tests": [
+        "vitest",
+        "@playwright/test",
+        "@lhci/cli"
+      ]
+    },
+    "backend": {
+      "name": "bayan-core",
+      "framework": "FastAPI",
+      "package_manager": "uv",
+      "has_dockerfile": true,
+      "has_compose": true
+    }
+  },
+  "databases": [
+    "PostgreSQL (asyncpg)",
+    "SQLAlchemy (async ORM)",
+    "Redis",
+    "Alembic migrations"
+  ],
+  "frontend_routes_discovered": 19,
+  "backend_endpoints_discovered": 194,
+  "frontend_routes": [
+    "/admin",
+    "/auth",
+    "/author/:name",
+    "/bayan",
+    "/billing",
+    "/book/:id",
+    "/design-system",
+    "/discover",
+    "/explore",
+    "/library",
+    "/library/submissions",
+    "/",
+    "/profile",
+    "/publish",
+    "/reader",
+    "/recommendations",
+    "/requests",
+    "/reviews",
+    "/vocabulary"
+  ],
+  "api_tags": [
+    "admin",
+    "admin-books",
+    "admin-compliance",
+    "admin-system",
+    "api-keys",
+    "auth",
+    "authors",
+    "billing",
+    "books",
+    "categories",
+    "chat",
+    "compliance",
+    "discover",
+    "gamification",
+    "library",
+    "notifications",
+    "offline",
+    "reader",
+    "recommendations",
+    "requests",
+    "reviews",
+    "roles",
+    "self-publishing",
+    "sessions",
+    "system",
+    "translation",
+    "users",
+    "vocabulary"
+  ],
+  "components": {
+    "note": "Components are present in the source tree; runtime exercise is recorded by the browser agent."
+  },
+  "tested": false
+}

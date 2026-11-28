@@ -1,0 +1,2342 @@
+{
+  "generated_at": "2026-11-28T19:40:33+00:00",
+  "frontend_page_count": 19,
+  "backend_endpoint_count": 194,
+  "frontend_routes": [
+    {
+      "route": "/admin",
+      "source": "app/admin/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/auth",
+      "source": "app/auth/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/author/:name",
+      "source": "app/author/[name]/page.tsx",
+      "dynamic": true,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/bayan",
+      "source": "app/bayan/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/billing",
+      "source": "app/billing/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/book/:id",
+      "source": "app/book/[id]/page.tsx",
+      "dynamic": true,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/design-system",
+      "source": "app/design-system/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/discover",
+      "source": "app/discover/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/explore",
+      "source": "app/explore/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/library",
+      "source": "app/library/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/library/submissions",
+      "source": "app/library/submissions/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/",
+      "source": "app/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/profile",
+      "source": "app/profile/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/publish",
+      "source": "app/publish/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/reader",
+      "source": "app/reader/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/recommendations",
+      "source": "app/recommendations/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/requests",
+      "source": "app/requests/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/reviews",
+      "source": "app/reviews/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "route": "/vocabulary",
+      "source": "app/vocabulary/page.tsx",
+      "dynamic": false,
+      "discovered": true,
+      "tested": false
+    }
+  ],
+  "backend_endpoints": [
+    {
+      "method": "GET",
+      "path": "/metrics",
+      "operation_id": "metrics_endpoint_metrics_get",
+      "tags": [
+        "system"
+      ],
+      "summary": "Metrics Endpoint",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/telegram",
+      "operation_id": "login_telegram_api_v1_auth_telegram_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Login Telegram",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/google",
+      "operation_id": "login_google_api_v1_auth_google_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Login Google",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/refresh",
+      "operation_id": "refresh_token_api_v1_auth_refresh_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Refresh Token",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "operation_id": "logout_api_v1_auth_logout_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Logout",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "operation_id": "login_password_api_v1_auth_login_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Login Password",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "operation_id": "register_api_v1_auth_register_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Register",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/verify-email",
+      "operation_id": "verify_email_api_v1_auth_verify_email_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Verify Email",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/resend-verification",
+      "operation_id": "resend_verification_api_v1_auth_resend_verification_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Resend Verification",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/link-email",
+      "operation_id": "link_email_api_v1_auth_link_email_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Link Email",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/export-data",
+      "operation_id": "export_data_api_v1_auth_export_data_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Export Data",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/forgot-password",
+      "operation_id": "forgot_password_api_v1_auth_forgot_password_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Forgot Password",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/reset-password",
+      "operation_id": "reset_password_api_v1_auth_reset_password_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Reset Password",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa",
+      "operation_id": "auth_2fa_api_v1_auth_2fa_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Auth 2Fa",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/send",
+      "operation_id": "send_otp_api_v1_auth_otp_send_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Send Otp",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "operation_id": "verify_otp_api_v1_auth_otp_verify_post",
+      "tags": [
+        "auth"
+      ],
+      "summary": "Verify Otp",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/search",
+      "operation_id": "search_books_api_v1_books_search_get",
+      "tags": [
+        "books"
+      ],
+      "summary": "Search Books",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}",
+      "operation_id": "get_book_api_v1_books__book_id__get",
+      "tags": [
+        "books"
+      ],
+      "summary": "Get Book",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/license",
+      "operation_id": "get_book_license_api_v1_books__book_id__license_get",
+      "tags": [
+        "books"
+      ],
+      "summary": "Get Book License",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/download",
+      "operation_id": "get_download_url_api_v1_books__book_id__download_get",
+      "tags": [
+        "books"
+      ],
+      "summary": "Get Download Url",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/download-file",
+      "operation_id": "download_file_api_v1_books__book_id__download_file_get",
+      "tags": [
+        "books"
+      ],
+      "summary": "Download File",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/authors",
+      "operation_id": "list_authors_api_v1_authors_get",
+      "tags": [
+        "authors"
+      ],
+      "summary": "List Authors",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/authors/{author_id}",
+      "operation_id": "get_author_api_v1_authors__author_id__get",
+      "tags": [
+        "authors"
+      ],
+      "summary": "Get Author",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/categories",
+      "operation_id": "list_categories_api_v1_categories_get",
+      "tags": [
+        "categories"
+      ],
+      "summary": "List Categories",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests",
+      "operation_id": "create_request_api_v1_requests_post",
+      "tags": [
+        "requests"
+      ],
+      "summary": "Create Request",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests",
+      "operation_id": "list_requests_api_v1_requests_get",
+      "tags": [
+        "requests"
+      ],
+      "summary": "List Requests",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/{request_id}",
+      "operation_id": "get_request_api_v1_requests__request_id__get",
+      "tags": [
+        "requests"
+      ],
+      "summary": "Get Request",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/requests/{request_id}",
+      "operation_id": "delete_request_api_v1_requests__request_id__delete",
+      "tags": [
+        "requests"
+      ],
+      "summary": "Delete Request",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions",
+      "operation_id": "list_sessions_api_v1_sessions_get",
+      "tags": [
+        "sessions"
+      ],
+      "summary": "List Sessions",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/sessions",
+      "operation_id": "revoke_all_sessions_api_v1_sessions_delete",
+      "tags": [
+        "sessions"
+      ],
+      "summary": "Revoke All Sessions",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/sessions/{session_id}",
+      "operation_id": "revoke_session_api_v1_sessions__session_id__delete",
+      "tags": [
+        "sessions"
+      ],
+      "summary": "Revoke Session",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me",
+      "operation_id": "get_me_api_v1_users_me_get",
+      "tags": [
+        "users"
+      ],
+      "summary": "Get Me",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/me",
+      "operation_id": "delete_my_account_api_v1_users_me_delete",
+      "tags": [
+        "users"
+      ],
+      "summary": "Delete My Account",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/profile",
+      "operation_id": "get_profile_api_v1_users_me_profile_get",
+      "tags": [
+        "users"
+      ],
+      "summary": "Get Profile",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/me/profile",
+      "operation_id": "update_profile_api_v1_users_me_profile_put",
+      "tags": [
+        "users"
+      ],
+      "summary": "Update Profile",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/stats",
+      "operation_id": "get_my_stats_api_v1_users_me_stats_get",
+      "tags": [
+        "users"
+      ],
+      "summary": "Get My Stats",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/activity",
+      "operation_id": "get_my_activity_api_v1_users_me_activity_get",
+      "tags": [
+        "users"
+      ],
+      "summary": "Get My Activity",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/me/password",
+      "operation_id": "change_password_api_v1_users_me_password_put",
+      "tags": [
+        "users"
+      ],
+      "summary": "Change Password",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/email/change",
+      "operation_id": "change_email_api_v1_users_me_email_change_post",
+      "tags": [
+        "users"
+      ],
+      "summary": "Change Email",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/email/confirm",
+      "operation_id": "confirm_email_change_api_v1_users_me_email_confirm_post",
+      "tags": [
+        "users"
+      ],
+      "summary": "Confirm Email Change",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/2fa/setup",
+      "operation_id": "setup_2fa_api_v1_users_me_2fa_setup_post",
+      "tags": [
+        "users"
+      ],
+      "summary": "Setup 2Fa",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/2fa/verify",
+      "operation_id": "verify_2fa_api_v1_users_me_2fa_verify_post",
+      "tags": [
+        "users"
+      ],
+      "summary": "Verify 2Fa",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/2fa/disable",
+      "operation_id": "disable_2fa_api_v1_users_me_2fa_disable_post",
+      "tags": [
+        "users"
+      ],
+      "summary": "Disable 2Fa",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/avatar",
+      "operation_id": "upload_avatar_api_v1_users_me_avatar_post",
+      "tags": [
+        "users"
+      ],
+      "summary": "Upload Avatar",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/login-history",
+      "operation_id": "get_login_history_api_v1_users_me_login_history_get",
+      "tags": [
+        "users"
+      ],
+      "summary": "Get Login History",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/preferences",
+      "operation_id": "get_preferences_api_v1_users_me_preferences_get",
+      "tags": [
+        "users"
+      ],
+      "summary": "Get Preferences",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/me/preferences",
+      "operation_id": "update_preferences_api_v1_users_me_preferences_put",
+      "tags": [
+        "users"
+      ],
+      "summary": "Update Preferences",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/saved-books",
+      "operation_id": "get_saved_books_api_v1_users_me_saved_books_get",
+      "tags": [
+        "library"
+      ],
+      "summary": "Get Saved Books",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/saved-books/{book_id}",
+      "operation_id": "save_book_api_v1_users_me_saved_books__book_id__post",
+      "tags": [
+        "library"
+      ],
+      "summary": "Save Book",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/me/saved-books/{book_id}",
+      "operation_id": "unsave_book_api_v1_users_me_saved_books__book_id__delete",
+      "tags": [
+        "library"
+      ],
+      "summary": "Unsave Book",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/collections",
+      "operation_id": "list_collections_api_v1_users_me_collections_get",
+      "tags": [
+        "library"
+      ],
+      "summary": "List Collections",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/collections",
+      "operation_id": "create_collection_api_v1_users_me_collections_post",
+      "tags": [
+        "library"
+      ],
+      "summary": "Create Collection",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/me/collections/{collection_id}",
+      "operation_id": "update_collection_api_v1_users_me_collections__collection_id__put",
+      "tags": [
+        "library"
+      ],
+      "summary": "Update Collection",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/me/collections/{collection_id}",
+      "operation_id": "delete_collection_api_v1_users_me_collections__collection_id__delete",
+      "tags": [
+        "library"
+      ],
+      "summary": "Delete Collection",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/collections/{collection_id}/books",
+      "operation_id": "add_book_to_collection_api_v1_users_me_collections__collection_id__books_post",
+      "tags": [
+        "library"
+      ],
+      "summary": "Add Book To Collection",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/me/collections/{collection_id}/books/{book_id}",
+      "operation_id": "remove_book_from_collection_api_v1_users_me_collections__collection_id__books__book_id__delete",
+      "tags": [
+        "library"
+      ],
+      "summary": "Remove Book From Collection",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/recently-viewed",
+      "operation_id": "get_recently_viewed_api_v1_users_me_recently_viewed_get",
+      "tags": [
+        "library"
+      ],
+      "summary": "Get Recently Viewed",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/recently-viewed",
+      "operation_id": "record_recently_viewed_api_v1_users_me_recently_viewed_post",
+      "tags": [
+        "library"
+      ],
+      "summary": "Record Recently Viewed",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/books/upload-urls",
+      "operation_id": "generate_upload_urls_api_v1_admin_books_upload_urls_post",
+      "tags": [
+        "admin-books"
+      ],
+      "summary": "Generate Upload Urls",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/books/ingest",
+      "operation_id": "create_ingestion_jobs_api_v1_admin_books_ingest_post",
+      "tags": [
+        "admin-books"
+      ],
+      "summary": "Create Ingestion Jobs",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/books/ingest-jobs",
+      "operation_id": "list_ingestion_jobs_api_v1_admin_books_ingest_jobs_get",
+      "tags": [
+        "admin-books"
+      ],
+      "summary": "List Ingestion Jobs",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/books/ingest-jobs/{job_id}",
+      "operation_id": "update_ingestion_job_api_v1_admin_books_ingest_jobs__job_id__put",
+      "tags": [
+        "admin-books"
+      ],
+      "summary": "Update Ingestion Job",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/admin/books/ingest-jobs/{job_id}",
+      "operation_id": "delete_ingestion_job_api_v1_admin_books_ingest_jobs__job_id__delete",
+      "tags": [
+        "admin-books"
+      ],
+      "summary": "Delete Ingestion Job",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/books/ingest-jobs/{job_id}/retry",
+      "operation_id": "retry_ingestion_job_api_v1_admin_books_ingest_jobs__job_id__retry_post",
+      "tags": [
+        "admin-books"
+      ],
+      "summary": "Retry Ingestion Job",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/books/{book_id}",
+      "operation_id": "update_book_metadata_api_v1_admin_books__book_id__put",
+      "tags": [
+        "admin-books"
+      ],
+      "summary": "Update Book Metadata",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/admin/books/{book_id}",
+      "operation_id": "delete_book_api_v1_admin_books__book_id__delete",
+      "tags": [
+        "admin-books"
+      ],
+      "summary": "Delete Book",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/stats",
+      "operation_id": "system_stats_api_v1_admin_stats_get",
+      "tags": [
+        "admin"
+      ],
+      "summary": "System Stats",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/audit-log",
+      "operation_id": "audit_log_api_v1_admin_audit_log_get",
+      "tags": [
+        "admin"
+      ],
+      "summary": "Audit Log",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "operation_id": "admin_list_users_api_v1_admin_users_get",
+      "tags": [
+        "admin"
+      ],
+      "summary": "Admin List Users",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/toggle-status",
+      "operation_id": "admin_toggle_user_status_api_v1_admin_users__user_id__toggle_status_post",
+      "tags": [
+        "admin"
+      ],
+      "summary": "Admin Toggle User Status",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/toggle-admin",
+      "operation_id": "admin_toggle_user_admin_api_v1_admin_users__user_id__toggle_admin_post",
+      "tags": [
+        "admin"
+      ],
+      "summary": "Admin Toggle User Admin",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/admin-users",
+      "operation_id": "admin_list_admin_users_api_v1_admin_admin_users_get",
+      "tags": [
+        "admin"
+      ],
+      "summary": "Admin List Admin Users",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/admin-users/grant",
+      "operation_id": "admin_grant_admin_user_api_v1_admin_admin_users_grant_post",
+      "tags": [
+        "admin"
+      ],
+      "summary": "Admin Grant Admin User",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/admin-users/revoke",
+      "operation_id": "admin_revoke_admin_user_api_v1_admin_admin_users_revoke_post",
+      "tags": [
+        "admin"
+      ],
+      "summary": "Admin Revoke Admin User",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/requests",
+      "operation_id": "admin_list_requests_api_v1_admin_requests_get",
+      "tags": [
+        "admin"
+      ],
+      "summary": "Admin List Requests",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/requests/{request_id}",
+      "operation_id": "admin_update_request_status_api_v1_admin_requests__request_id__put",
+      "tags": [
+        "admin"
+      ],
+      "summary": "Admin Update Request Status",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/health",
+      "operation_id": "system_health_api_v1_admin_system_health_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "System Health",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/metrics",
+      "operation_id": "system_metrics_api_v1_admin_system_metrics_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "System Metrics",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/config",
+      "operation_id": "system_config_api_v1_admin_system_config_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "System Config",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/cache",
+      "operation_id": "cache_info_api_v1_admin_system_cache_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Cache Info",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/cache/flush",
+      "operation_id": "cache_flush_api_v1_admin_system_cache_flush_post",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Cache Flush",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/cache/flush-pattern",
+      "operation_id": "cache_flush_pattern_api_v1_admin_system_cache_flush_pattern_post",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Cache Flush Pattern",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/jobs",
+      "operation_id": "job_stats_api_v1_admin_system_jobs_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Job Stats",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/audit-stats",
+      "operation_id": "audit_stats_api_v1_admin_system_audit_stats_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Audit Stats",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/ingestion-stats",
+      "operation_id": "ingestion_stats_api_v1_admin_system_ingestion_stats_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Ingestion Stats",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/maintenance/purge-failed-jobs",
+      "operation_id": "purge_failed_jobs_api_v1_admin_system_maintenance_purge_failed_jobs_post",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Purge Failed Jobs",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/maintenance/cleanup-sessions",
+      "operation_id": "cleanup_sessions_api_v1_admin_system_maintenance_cleanup_sessions_post",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Cleanup Sessions",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/maintenance/vacuum-db",
+      "operation_id": "vacuum_db_api_v1_admin_system_maintenance_vacuum_db_post",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Vacuum Db",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/maintenance/rebuild-search-index",
+      "operation_id": "rebuild_search_index_api_v1_admin_system_maintenance_rebuild_search_index_post",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Rebuild Search Index",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/storage",
+      "operation_id": "storage_info_api_v1_admin_system_storage_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Storage Info",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/services",
+      "operation_id": "list_service_toggles_api_v1_admin_system_services_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "List Service Toggles",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/services/{service_name}/toggle",
+      "operation_id": "toggle_service_api_v1_admin_system_services__service_name__toggle_post",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Toggle Service",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/stats-overview",
+      "operation_id": "system_stats_overview_api_v1_admin_system_stats_overview_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "System Stats Overview",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/monitoring/rules",
+      "operation_id": "list_monitoring_rules_api_v1_admin_system_monitoring_rules_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "List Monitoring Rules",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/monitoring/rules",
+      "operation_id": "create_or_update_monitoring_rule_api_v1_admin_system_monitoring_rules_post",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Create Or Update Monitoring Rule",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/admin/system/monitoring/rules/{rule_id}",
+      "operation_id": "delete_monitoring_rule_api_v1_admin_system_monitoring_rules__rule_id__delete",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Delete Monitoring Rule",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/monitoring/alerts",
+      "operation_id": "list_monitoring_alerts_api_v1_admin_system_monitoring_alerts_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "List Monitoring Alerts",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/reports/types",
+      "operation_id": "list_report_types_api_v1_admin_system_reports_types_get",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "List Report Types",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/reports/generate",
+      "operation_id": "generate_report_api_v1_admin_system_reports_generate_post",
+      "tags": [
+        "admin-system",
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Generate Report",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/users/presence",
+      "operation_id": "user_presence_api_v1_admin_system_users_presence_get",
+      "tags": [
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "User Presence",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/queue",
+      "operation_id": "queue_status_api_v1_admin_system_queue_get",
+      "tags": [
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Queue Status",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/admin-room/permissions",
+      "operation_id": "list_admin_permissions_api_v1_admin_system_admin_room_permissions_get",
+      "tags": [
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "List Admin Permissions",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/admin-room/assign",
+      "operation_id": "assign_role_api_v1_admin_system_admin_room_assign_post",
+      "tags": [
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Assign Role",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/admin-room/revoke",
+      "operation_id": "revoke_role_api_v1_admin_system_admin_room_revoke_post",
+      "tags": [
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Revoke Role",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/admin-room/audit",
+      "operation_id": "admin_change_log_api_v1_admin_system_admin_room_audit_get",
+      "tags": [
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Admin Change Log",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/backup/status",
+      "operation_id": "backup_status_api_v1_admin_system_backup_status_get",
+      "tags": [
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Backup Status",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/backup/create",
+      "operation_id": "create_backup_api_v1_admin_system_backup_create_post",
+      "tags": [
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Create Backup",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/backup/restore/{backup_name}",
+      "operation_id": "restore_backup_api_v1_admin_system_backup_restore__backup_name__post",
+      "tags": [
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Restore Backup",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/system/backup/toggle-auto",
+      "operation_id": "toggle_auto_backup_api_v1_admin_system_backup_toggle_auto_post",
+      "tags": [
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Toggle Auto Backup",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system/backup/download/{backup_name}",
+      "operation_id": "download_backup_api_v1_admin_system_backup_download__backup_name__get",
+      "tags": [
+        "admin-system",
+        "admin-system"
+      ],
+      "summary": "Download Backup",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/roles",
+      "operation_id": "list_roles_api_v1_roles_get",
+      "tags": [
+        "roles"
+      ],
+      "summary": "List Roles",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/roles/assign",
+      "operation_id": "assign_role_api_v1_roles_assign_post",
+      "tags": [
+        "roles"
+      ],
+      "summary": "Assign Role",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/roles/revoke",
+      "operation_id": "revoke_role_api_v1_roles_revoke_post",
+      "tags": [
+        "roles"
+      ],
+      "summary": "Revoke Role",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/roles/permissions",
+      "operation_id": "my_permissions_api_v1_roles_permissions_get",
+      "tags": [
+        "roles"
+      ],
+      "summary": "My Permissions",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/api-keys",
+      "operation_id": "list_api_keys_api_v1_api_keys_get",
+      "tags": [
+        "api-keys"
+      ],
+      "summary": "List Api Keys",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/api-keys",
+      "operation_id": "create_api_key_api_v1_api_keys_post",
+      "tags": [
+        "api-keys"
+      ],
+      "summary": "Create Api Key",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/api-keys/{key_id}",
+      "operation_id": "revoke_api_key_api_v1_api_keys__key_id__delete",
+      "tags": [
+        "api-keys"
+      ],
+      "summary": "Revoke Api Key",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/bookmarks",
+      "operation_id": "list_bookmarks_api_v1_books__book_id__bookmarks_get",
+      "tags": [
+        "reader"
+      ],
+      "summary": "List Bookmarks",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/books/{book_id}/bookmarks",
+      "operation_id": "create_bookmark_api_v1_books__book_id__bookmarks_post",
+      "tags": [
+        "reader"
+      ],
+      "summary": "Create Bookmark",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/books/{book_id}/bookmarks/{bookmark_id}",
+      "operation_id": "remove_bookmark_api_v1_books__book_id__bookmarks__bookmark_id__delete",
+      "tags": [
+        "reader"
+      ],
+      "summary": "Remove Bookmark",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/notes",
+      "operation_id": "list_notes_api_v1_books__book_id__notes_get",
+      "tags": [
+        "reader"
+      ],
+      "summary": "List Notes",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/books/{book_id}/notes",
+      "operation_id": "create_note_api_v1_books__book_id__notes_post",
+      "tags": [
+        "reader"
+      ],
+      "summary": "Create Note",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/books/{book_id}/notes/{note_id}",
+      "operation_id": "remove_note_api_v1_books__book_id__notes__note_id__delete",
+      "tags": [
+        "reader"
+      ],
+      "summary": "Remove Note",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/content",
+      "operation_id": "get_content_api_v1_books__book_id__content_get",
+      "tags": [
+        "reader"
+      ],
+      "summary": "Get Content",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/reading-progress",
+      "operation_id": "get_reading_progress_api_v1_books__book_id__reading_progress_get",
+      "tags": [
+        "reader"
+      ],
+      "summary": "Get Reading Progress",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/books/{book_id}/reading-progress",
+      "operation_id": "upsert_reading_progress_api_v1_books__book_id__reading_progress_put",
+      "tags": [
+        "reader"
+      ],
+      "summary": "Upsert Reading Progress",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/reading-progress/{book_id}",
+      "operation_id": "get_my_reading_progress_api_v1_users_me_reading_progress__book_id__get",
+      "tags": [
+        "reader"
+      ],
+      "summary": "Get My Reading Progress",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/me/reading-progress/{book_id}",
+      "operation_id": "put_my_reading_progress_api_v1_users_me_reading_progress__book_id__put",
+      "tags": [
+        "reader"
+      ],
+      "summary": "Put My Reading Progress",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/reading-progress",
+      "operation_id": "list_my_reading_progress_api_v1_users_me_reading_progress_get",
+      "tags": [
+        "reader"
+      ],
+      "summary": "List My Reading Progress",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/recommendations",
+      "operation_id": "recommendations_api_v1_recommendations_get",
+      "tags": [
+        "recommendations"
+      ],
+      "summary": "Recommendations",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/books/{book_id}/reviews",
+      "operation_id": "list_book_reviews_api_v1_books__book_id__reviews_get",
+      "tags": [
+        "reviews"
+      ],
+      "summary": "List Book Reviews",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reviews",
+      "operation_id": "list_user_reviews_api_v1_reviews_get",
+      "tags": [
+        "reviews"
+      ],
+      "summary": "List User Reviews",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/reviews",
+      "operation_id": "create_review_api_v1_reviews_post",
+      "tags": [
+        "reviews"
+      ],
+      "summary": "Create Review",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/reviews/{review_id}/helpful",
+      "operation_id": "mark_helpful_api_v1_reviews__review_id__helpful_post",
+      "tags": [
+        "reviews"
+      ],
+      "summary": "Mark Helpful",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/reviews/{review_id}",
+      "operation_id": "delete_review_api_v1_reviews__review_id__delete",
+      "tags": [
+        "reviews"
+      ],
+      "summary": "Delete Review",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/discover",
+      "operation_id": "discover_api_v1_discover_get",
+      "tags": [
+        "discover"
+      ],
+      "summary": "Discover",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/notifications",
+      "operation_id": "list_notifications_api_v1_users_me_notifications_get",
+      "tags": [
+        "notifications"
+      ],
+      "summary": "List Notifications",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/notifications/{notification_id}/read",
+      "operation_id": "mark_read_api_v1_users_me_notifications__notification_id__read_post",
+      "tags": [
+        "notifications"
+      ],
+      "summary": "Mark Read",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/notifications/read-all",
+      "operation_id": "mark_all_read_api_v1_users_me_notifications_read_all_post",
+      "tags": [
+        "notifications"
+      ],
+      "summary": "Mark All Read",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/me/notifications/{notification_id}",
+      "operation_id": "delete_notification_api_v1_users_me_notifications__notification_id__delete",
+      "tags": [
+        "notifications"
+      ],
+      "summary": "Delete Notification",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/notification-preferences",
+      "operation_id": "get_preferences_api_v1_users_me_notification_preferences_get",
+      "tags": [
+        "notifications"
+      ],
+      "summary": "Get Preferences",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/me/notification-preferences",
+      "operation_id": "update_preferences_api_v1_users_me_notification_preferences_put",
+      "tags": [
+        "notifications"
+      ],
+      "summary": "Update Preferences",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/offline/downloads",
+      "operation_id": "list_downloads_api_v1_offline_downloads_get",
+      "tags": [
+        "offline"
+      ],
+      "summary": "List Downloads",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/offline/downloads/{book_id}",
+      "operation_id": "download_offline_api_v1_offline_downloads__book_id__post",
+      "tags": [
+        "offline"
+      ],
+      "summary": "Download Offline",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/offline/downloads/{book_id}",
+      "operation_id": "remove_download_api_v1_offline_downloads__book_id__delete",
+      "tags": [
+        "offline"
+      ],
+      "summary": "Remove Download",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/offline/downloads/{book_id}/open",
+      "operation_id": "mark_opened_api_v1_offline_downloads__book_id__open_post",
+      "tags": [
+        "offline"
+      ],
+      "summary": "Mark Opened",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/send",
+      "operation_id": "chat_send_api_v1_chat_send_post",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Chat Send",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/images/upload",
+      "operation_id": "upload_chat_image_api_v1_chat_images_upload_post",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Upload Chat Image",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/chat/history",
+      "operation_id": "chat_history_api_v1_chat_history_get",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Chat History",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/chat/history",
+      "operation_id": "delete_chat_history_api_v1_chat_history_delete",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Delete Chat History",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/chat/conversations",
+      "operation_id": "list_conversations_api_v1_chat_conversations_get",
+      "tags": [
+        "chat"
+      ],
+      "summary": "List Conversations",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/conversations",
+      "operation_id": "create_conversation_api_v1_chat_conversations_post",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Create Conversation",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/chat/conversations/{conversation_id}/rename",
+      "operation_id": "rename_conversation_api_v1_chat_conversations__conversation_id__rename_patch",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Rename Conversation",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{conversation_id}/pin",
+      "operation_id": "toggle_pin_conversation_api_v1_chat_conversations__conversation_id__pin_post",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Toggle Pin Conversation",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{conversation_id}/archive",
+      "operation_id": "archive_conversation_api_v1_chat_conversations__conversation_id__archive_post",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Archive Conversation",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/chat/conversations/{conversation_id}",
+      "operation_id": "delete_conversation_api_v1_chat_conversations__conversation_id__delete",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Delete Conversation",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/messages/{message_id}/react",
+      "operation_id": "react_to_message_api_v1_chat_messages__message_id__react_post",
+      "tags": [
+        "chat"
+      ],
+      "summary": "React To Message",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/chat/messages/{message_id}/react",
+      "operation_id": "remove_message_reaction_api_v1_chat_messages__message_id__react_delete",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Remove Message Reaction",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/chat/messages/{message_id}",
+      "operation_id": "delete_message_api_v1_chat_messages__message_id__delete",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Delete Message",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/chat/messages/{message_id}",
+      "operation_id": "edit_message_api_v1_chat_messages__message_id__patch",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Edit Message",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/regenerate",
+      "operation_id": "regenerate_message_api_v1_chat_regenerate_post",
+      "tags": [
+        "chat"
+      ],
+      "summary": "Regenerate Message",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/gamification",
+      "operation_id": "get_gamification_state_api_v1_users_me_gamification_get",
+      "tags": [
+        "gamification"
+      ],
+      "summary": "Get Gamification State",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/gamification/checkin",
+      "operation_id": "daily_checkin_api_v1_users_me_gamification_checkin_post",
+      "tags": [
+        "gamification"
+      ],
+      "summary": "Daily Checkin",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/gamification/checkins",
+      "operation_id": "list_checkins_api_v1_users_me_gamification_checkins_get",
+      "tags": [
+        "gamification"
+      ],
+      "summary": "List Checkins",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/books/{book_id}/report",
+      "operation_id": "report_content_api_v1_books__book_id__report_post",
+      "tags": [
+        "compliance"
+      ],
+      "summary": "Report Content",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/library/upload-url",
+      "operation_id": "generate_upload_url_api_v1_library_upload_url_post",
+      "tags": [
+        "self-publishing"
+      ],
+      "summary": "Generate Upload Url",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/library/submit",
+      "operation_id": "submit_book_api_v1_library_submit_post",
+      "tags": [
+        "self-publishing"
+      ],
+      "summary": "Submit Book",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/library/submissions",
+      "operation_id": "list_my_submissions_api_v1_library_submissions_get",
+      "tags": [
+        "self-publishing"
+      ],
+      "summary": "List My Submissions",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/content-reports",
+      "operation_id": "list_content_reports_api_v1_admin_content_reports_get",
+      "tags": [
+        "admin-compliance"
+      ],
+      "summary": "List Content Reports",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/content-reports/{report_id}/resolve",
+      "operation_id": "resolve_content_report_api_v1_admin_content_reports__report_id__resolve_post",
+      "tags": [
+        "admin-compliance"
+      ],
+      "summary": "Resolve Content Report",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/submissions",
+      "operation_id": "list_pending_submissions_api_v1_admin_submissions_get",
+      "tags": [
+        "admin-compliance"
+      ],
+      "summary": "List Pending Submissions",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/submissions/{submission_id}/review",
+      "operation_id": "review_submission_api_v1_admin_submissions__submission_id__review_post",
+      "tags": [
+        "admin-compliance"
+      ],
+      "summary": "Review Submission",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/reviews/{review_id}/report",
+      "operation_id": "report_review_api_v1_reviews__review_id__report_post",
+      "tags": [
+        "compliance"
+      ],
+      "summary": "Report Review",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reports",
+      "operation_id": "list_my_reports_api_v1_reports_get",
+      "tags": [
+        "compliance"
+      ],
+      "summary": "List My Reports",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/billing/tiers",
+      "operation_id": "list_tiers_api_v1_billing_tiers_get",
+      "tags": [
+        "billing"
+      ],
+      "summary": "List Tiers",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/billing/select",
+      "operation_id": "select_tier_api_v1_billing_select_post",
+      "tags": [
+        "billing"
+      ],
+      "summary": "Select Tier",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/billing/current",
+      "operation_id": "current_plan_api_v1_billing_current_get",
+      "tags": [
+        "billing"
+      ],
+      "summary": "Current Plan",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/billing/checkout",
+      "operation_id": "create_checkout_api_v1_billing_checkout_post",
+      "tags": [
+        "billing"
+      ],
+      "summary": "Create Checkout",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/billing/history",
+      "operation_id": "billing_history_api_v1_billing_history_get",
+      "tags": [
+        "billing"
+      ],
+      "summary": "Billing History",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/billing/webhook",
+      "operation_id": "billing_webhook_api_v1_billing_webhook_post",
+      "tags": [
+        "billing"
+      ],
+      "summary": "Billing Webhook",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/translate",
+      "operation_id": "translate_text_api_v1_translate_post",
+      "tags": [
+        "translation"
+      ],
+      "summary": "Translate Text",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vocabulary/stats",
+      "operation_id": "vocabulary_stats_api_v1_vocabulary_stats_get",
+      "tags": [
+        "vocabulary"
+      ],
+      "summary": "Vocabulary Stats",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vocabulary/review/due",
+      "operation_id": "vocabulary_review_due_api_v1_vocabulary_review_due_get",
+      "tags": [
+        "vocabulary"
+      ],
+      "summary": "Vocabulary Review Due",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vocabulary/review",
+      "operation_id": "vocabulary_review_api_v1_vocabulary_review_post",
+      "tags": [
+        "vocabulary"
+      ],
+      "summary": "Vocabulary Review",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vocabulary/import",
+      "operation_id": "vocabulary_import_api_v1_vocabulary_import_post",
+      "tags": [
+        "vocabulary"
+      ],
+      "summary": "Vocabulary Import",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vocabulary",
+      "operation_id": "vocabulary_list_api_v1_vocabulary_get",
+      "tags": [
+        "vocabulary"
+      ],
+      "summary": "Vocabulary List",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vocabulary",
+      "operation_id": "vocabulary_create_api_v1_vocabulary_post",
+      "tags": [
+        "vocabulary"
+      ],
+      "summary": "Vocabulary Create",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vocabulary/{word_id}",
+      "operation_id": "vocabulary_get_api_v1_vocabulary__word_id__get",
+      "tags": [
+        "vocabulary"
+      ],
+      "summary": "Vocabulary Get",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/vocabulary/{word_id}",
+      "operation_id": "vocabulary_update_api_v1_vocabulary__word_id__patch",
+      "tags": [
+        "vocabulary"
+      ],
+      "summary": "Vocabulary Update",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/vocabulary/{word_id}",
+      "operation_id": "vocabulary_delete_api_v1_vocabulary__word_id__delete",
+      "tags": [
+        "vocabulary"
+      ],
+      "summary": "Vocabulary Delete",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "operation_id": "health_liveness_health_get",
+      "tags": [
+        "system"
+      ],
+      "summary": "Health Liveness",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "operation_id": "health_readiness_health_ready_get",
+      "tags": [
+        "system"
+      ],
+      "summary": "Health Readiness",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/health/deep",
+      "operation_id": "health_deep_health_deep_get",
+      "tags": [
+        "system"
+      ],
+      "summary": "Health Deep",
+      "discovered": true,
+      "tested": false
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "operation_id": "root__get",
+      "tags": [
+        "system"
+      ],
+      "summary": "Root",
+      "discovered": true,
+      "tested": false
+    }
+  ],
+  "openapi": {
+    "available": true,
+    "info": {
+      "title": "Bayan Library API",
+      "description": "Centralized API core for Bayan Library.",
+      "version": "1.0.0"
+    },
+    "path": "/workspaces/Gg/Bayan-backend-main/docs/handoff/openapi.json"
+  }
+}
