@@ -1,0 +1,16 @@
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+.env.e2e
+package-lock.json
+playwright-report/
+test-results/
+coverage/
+tests/e2e/CONTRACT_MATRIX.md
+
+# Lighthouse CI reports
+.lighthouseci/

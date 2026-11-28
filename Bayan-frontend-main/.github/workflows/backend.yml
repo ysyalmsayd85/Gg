@@ -1,0 +1,231 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths: ['backend/**']
+  pull_request:
+    branches: [main]
+    paths: ['backend/**']
+
+env:
+  PYTHON_VERSION: '3.11'
+  WORKING_DIR: backend/Bayan-backend-main
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install uv
+        run: pip install uv
+      - name: Sync dependencies
+        run: uv sync --frozen
+      - name: Run ruff lint
+        run: uv run ruff check .
+      - name: Run ruff format check
+        run: uv run ruff format --check .
+
+  typecheck:
+    name: Typecheck (mypy)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install uv
+        run: pip install uv
+      - name: Sync dependencies
+        run: uv sync --frozen
+      - name: Run mypy
+        run: uv run mypy .
+
+  unit-tests:
+    name: Unit Tests (pytest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: bayan_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install uv
+        run: pip install uv
+      - name: Sync dependencies
+        run: uv sync --frozen
+      - name: Run tests
+        run: uv run pytest tests/unit/ tests/auth/ -x -v
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/bayan_test
+          REDIS_URL: redis://localhost:6379/0
+
+  integration-tests:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: bayan_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install uv
+        run: pip install uv
+      - name: Sync dependencies
+        run: uv sync --frozen
+      - name: Run alembic upgrade
+        run: uv run alembic upgrade head
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/bayan_test
+      - name: Run integration tests
+        run: uv run pytest tests/integration/ tests/api/ -x -v
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/bayan_test
+          REDIS_URL: redis://localhost:6379/0
+
+  migration-smoke:
+    name: Migration Roundtrip + Data Validation
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: bayan_migrate_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/bayan_migrate_test
+      PG_URL: postgresql://postgres:postgres@localhost:5432/bayan_migrate_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install uv & psql client
+        run: |
+          pip install uv
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: Sync dependencies
+        run: uv sync --frozen
+      - name: alembic upgrade head
+        run: uv run alembic upgrade head
+      - name: Insert test data for roundtrip validation
+        run: |
+          psql "$PG_URL" -c "
+            INSERT INTO categories (id, name) VALUES (999, 'اختبار مؤقت');
+            INSERT INTO books (title, author, description, category_id, book_hash, file_id)
+            VALUES (
+              'كتاب اختبار الترحيل',
+              'مؤلف اختبار',
+              'هذا كتاب يتم التحقق من بقائه بعد دورة الترقية',
+              999,
+              'hash_roundtrip_test',
+              'file_roundtrip_test'
+            );
+          "
+      - name: Verify test data exists before downgrade
+        run: |
+          COUNT=$(psql "$PG_URL" -Atc "SELECT COUNT(*) FROM books WHERE book_hash = 'hash_roundtrip_test'")
+          if [ "$COUNT" != "1" ]; then
+            echo "FAIL: Expected 1 test book, found $COUNT"
+            exit 1
+          fi
+          echo "OK: Test data present ($COUNT rows)"
+      - name: alembic downgrade -1
+        run: uv run alembic downgrade -1
+      - name: alembic upgrade head (reapply)
+        run: uv run alembic upgrade head
+      - name: Verify test data survived roundtrip
+        run: |
+          COUNT=$(psql "$PG_URL" -Atc "SELECT COUNT(*) FROM books WHERE book_hash = 'hash_roundtrip_test'")
+          if [ "$COUNT" != "1" ]; then
+            echo "FAIL: Data lost after migration roundtrip — expected 1, found $COUNT"
+            exit 1
+          fi
+          echo "OK: Test data survived roundtrip ($COUNT rows)"
+      - name: Clean up test data (always)
+        if: always()
+        run: |
+          psql "$PG_URL" -c "DELETE FROM books WHERE book_hash = 'hash_roundtrip_test'"
+          psql "$PG_URL" -c "DELETE FROM categories WHERE id = 999"
+
+  docker-build:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t bayan-backend --build-arg BUILDKIT_INLINE_CACHE=1 .

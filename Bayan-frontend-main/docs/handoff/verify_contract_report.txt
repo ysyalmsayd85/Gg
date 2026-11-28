@@ -1,0 +1,142 @@
+[1mHardened API Contract Verification (GATE-3)[0m
+  Base URL: http://localhost:8000
+  Time: 2026-07-05T17:14:08.694755
+============================================================
+[92m✓ Server is up[0m
+
+[1m── System (root) ──[0m
+    [dump] docs/handoff/examples/GET___200.json
+    [dump] docs/handoff/examples/GET__health_200.json
+    [dump] docs/handoff/examples/GET__health_ready_200.json
+    [dump] docs/handoff/examples/GET__health_deep_200.json
+
+[1m── Metrics (no auth / admin JWT) ──[0m
+    [dump] docs/handoff/examples/admin_GET__metrics_200.json
+
+[1m── Registering User A for authenticated tests ──[0m
+[92m✓ Got JWT token A[0m
+
+[1m── Auth ──[0m
+    [dump] docs/handoff/examples/register_POST__api_v1_auth_register_201.json
+    [dump] docs/handoff/examples/_me_GET__api_v1_users_me_200.json
+    [dump] docs/handoff/examples/_profile_GET__api_v1_users_me_profile_200.json
+    [dump] docs/handoff/examples/_profile_upd_PUT__api_v1_users_me_profile_200.json
+    [dump] docs/handoff/examples/_stats_GET__api_v1_users_me_stats_200.json
+    [dump] docs/handoff/examples/_activity_GET__api_v1_users_me_activity_200.json
+    [dump] docs/handoff/examples/_export_POST__api_v1_auth_export-data_200.json
+
+[1m── Books ──[0m
+    [dump] docs/handoff/examples/_search_GET__api_v1_books_search_q=test_200.json
+    [dump] docs/handoff/examples/_search_full_GET__api_v1_books_search_q=test&page=1&page_size=20&sort=relevance_200.json
+    [dump] docs/handoff/examples/_book_1_GET__api_v1_books_1_200.json
+
+[1m── Categories ──[0m
+    [dump] docs/handoff/examples/categories_GET__api_v1_categories_200.json
+    [dump] docs/handoff/examples/_notif_GET__api_v1_users_me_notifications_200.json
+    [dump] docs/handoff/examples/_notif_prefs_GET__api_v1_users_me_notification-preferences_200.json
+    [dump] docs/handoff/examples/_notif_prefs_upd_PUT__api_v1_users_me_notification-preferences_200.json
+    [dump] docs/handoff/examples/_notif_readall_POST__api_v1_users_me_notifications_read-all_200.json
+    [dump] docs/handoff/examples/_saved_GET__api_v1_users_me_saved-books_200.json
+    [dump] docs/handoff/examples/_save_9999_POST__api_v1_users_me_saved-books_9999_201.json
+    [dump] docs/handoff/examples/_rv_GET__api_v1_users_me_recently-viewed_200.json
+    [dump] docs/handoff/examples/_rv_post_POST__api_v1_users_me_recently-viewed_201.json
+    [dump] docs/handoff/examples/_coll_list_GET__api_v1_users_me_collections_200.json
+    [dump] docs/handoff/examples/_coll_create_POST__api_v1_users_me_collections_201.json
+    [dump] docs/handoff/examples/_coll_update_PUT__api_v1_users_me_collections_58fb01c09fd3484a9cb5e3664399610d_200.json
+    [dump] docs/handoff/examples/_coll_add_book_POST__api_v1_users_me_collections_58fb01c09fd3484a9cb5e3664399610d_books_201.json
+
+[1m── Roles ──[0m
+    [dump] docs/handoff/examples/_list_GET__api_v1_roles_200.json
+    [dump] docs/handoff/examples/_perms_GET__api_v1_roles_permissions_200.json
+
+[1m── Reviews ──[0m
+    [dump] docs/handoff/examples/_book_rev_404_GET__api_v1_books_9999_reviews_200.json
+    [dump] docs/handoff/examples/_book_rev_1_GET__api_v1_books_1_reviews_200.json
+    [dump] docs/handoff/examples/_list_GET__api_v1_reviews_200.json
+    [dump] docs/handoff/examples/_my_GET__api_v1_reviews_user=me_200.json
+    [dump] docs/handoff/examples/_create_POST__api_v1_reviews_201.json
+    [dump] docs/handoff/examples/_helpful_POST__api_v1_reviews_06ca0f46ab014ce889c92883422a689c_helpful_200.json
+
+[1m── Discover ──[0m
+    [dump] docs/handoff/examples/_anon_GET__api_v1_discover_200.json
+    [dump] docs/handoff/examples/_auth_GET__api_v1_discover_200.json
+
+[1m── Admin ──[0m
+    [dump] docs/handoff/examples/admin_stats_GET__api_v1_admin_stats_200.json
+    [dump] docs/handoff/examples/admin_audit_GET__api_v1_admin_audit-log_200.json
+
+[1m── Billing ──[0m
+    [dump] docs/handoff/examples/_tiers_GET__api_v1_billing_tiers_200.json
+    [dump] docs/handoff/examples/_current_GET__api_v1_billing_current_200.json
+
+[1m── API Keys ──[0m
+    [dump] docs/handoff/examples/_list_GET__api_v1_api-keys_200.json
+    [dump] docs/handoff/examples/_create_POST__api_v1_api-keys_201.json
+
+[1m── Reader (content, bookmarks, notes) ──[0m
+    [dump] docs/handoff/examples/_bm_list_GET__api_v1_books_1_bookmarks_200.json
+    [dump] docs/handoff/examples/_bm_create_POST__api_v1_books_1_bookmarks_201.json
+    [dump] docs/handoff/examples/_notes_list_GET__api_v1_books_1_notes_200.json
+    [dump] docs/handoff/examples/_notes_create_POST__api_v1_books_1_notes_201.json
+    [dump] docs/handoff/examples/_content_extracting_GET__api_v1_books_1_content_202.json
+
+[1m── Chat ──[0m
+    [dump] docs/handoff/examples/_history_GET__api_v1_chat_history_200.json
+
+[1m── Requests ──[0m
+    [dump] docs/handoff/examples/_create_POST__api_v1_requests_201.json
+    [dump] docs/handoff/examples/_freeform_POST__api_v1_requests_201.json
+    [dump] docs/handoff/examples/_list_after_freeform_GET__api_v1_requests_200.json
+    [dump] docs/handoff/examples/_list_GET__api_v1_requests_200.json
+    [dump] docs/handoff/examples/_list_filtered_GET__api_v1_requests_status=pending_200.json
+    [dump] docs/handoff/examples/_detail_GET__api_v1_requests_9e2bc14bd56b41b58de6d2a2f3e23d4c_200.json
+
+[1m── Sessions ──[0m
+    [dump] docs/handoff/examples/_list_GET__api_v1_sessions_200.json
+
+[1m── Refresh Token Reuse ──[0m
+
+[1m── Registering User B for IDOR probes ──[0m
+[92m✓ Got JWT token B[0m
+
+[1m── IDOR Probes ──[0m
+
+[1m── Requests ──[0m
+    [dump] docs/handoff/examples/idor_create_POST__api_v1_requests_201.json
+    [dump] docs/handoff/examples/idor_freeform_POST__api_v1_requests_201.json
+    [dump] docs/handoff/examples/idor_list_after_freeform_GET__api_v1_requests_200.json
+    [dump] docs/handoff/examples/idor_list_GET__api_v1_requests_200.json
+    [dump] docs/handoff/examples/idor_list_filtered_GET__api_v1_requests_status=pending_200.json
+    [dump] docs/handoff/examples/idor_detail_GET__api_v1_requests_f719d1df57604550b9c33039d5403fa3_200.json
+
+[1m── Sessions ──[0m
+    [dump] docs/handoff/examples/idor_list_GET__api_v1_sessions_200.json
+
+[1m── Reader (content, bookmarks, notes) ──[0m
+    [dump] docs/handoff/examples/idor_bm_list_GET__api_v1_books_1_bookmarks_200.json
+    [dump] docs/handoff/examples/idor_bm_create_POST__api_v1_books_1_bookmarks_201.json
+    [dump] docs/handoff/examples/idor_notes_list_GET__api_v1_books_1_notes_200.json
+    [dump] docs/handoff/examples/idor_notes_create_POST__api_v1_books_1_notes_201.json
+    [dump] docs/handoff/examples/idor_content_extracting_GET__api_v1_books_1_content_202.json
+
+[1m── Reviews ──[0m
+    [dump] docs/handoff/examples/idor_book_rev_404_GET__api_v1_books_9999_reviews_200.json
+    [dump] docs/handoff/examples/idor_book_rev_1_GET__api_v1_books_1_reviews_200.json
+    [dump] docs/handoff/examples/idor_list_GET__api_v1_reviews_200.json
+    [dump] docs/handoff/examples/idor_my_GET__api_v1_reviews_user=me_200.json
+    [dump] docs/handoff/examples/idor_create_POST__api_v1_reviews_201.json
+    [dump] docs/handoff/examples/idor_helpful_POST__api_v1_reviews_f715983221c44e9988294bc240988800_helpful_200.json
+    [dump] docs/handoff/examples/userb_me_GET__api_v1_users_me_200.json
+    [dump] docs/handoff/examples/userb_profile_GET__api_v1_users_me_profile_200.json
+    [dump] docs/handoff/examples/userb_profile_upd_PUT__api_v1_users_me_profile_200.json
+    [dump] docs/handoff/examples/userb_stats_GET__api_v1_users_me_stats_200.json
+    [dump] docs/handoff/examples/userb_activity_GET__api_v1_users_me_activity_200.json
+    [dump] docs/handoff/examples/userb_export_POST__api_v1_auth_export-data_200.json
+
+[1m============================================================[0m
+[1m  VERIFICATION REPORT[0m
+[1m============================================================[0m
+
+  Total: 137  |  [92mPassed: 137[0m  |  [91mFailed: 0[0m  |  [93mSkipped: 0[0m
+
+  Examples dumped to docs/handoff/examples/
