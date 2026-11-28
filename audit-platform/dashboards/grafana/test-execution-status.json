@@ -1,0 +1,37 @@
+{
+  "uid": "bayan-tests",
+  "title": "Bayan \u2014 Test Execution Status",
+  "tags": [
+    "bayan",
+    "audit",
+    "tests"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "text",
+      "title": "Latest audit run",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "Per-agent status, pass/fail counts, coverage and screenshots are shown in the unified dashboard at `audit-platform/dashboards/index.html`. Machine-readable results: `audit-platform/data/agent-results.json`."
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "platform": {
+    "name": "Bayan Autonomous Audit Platform",
+    "version": "1.0.0",
+    "workspace_root": "..",
+    "reports_dir": "reports",
+    "raw_dir": "raw",
+    "screenshots_dir": "screenshots",
+    "logs_dir": "logs"
+  },
+  "targets": {
+    "frontend_url": "http://localhost:3000",
+    "api_url": "http://localhost:8000",
+    "api_prefix": "/api/v1",
+    "openapi_spec": "../Bayan-backend-main/docs/handoff/openapi.json",
+    "frontend_root": "../Bayan-frontend-main",
+    "backend_root": "../Bayan-backend-main"
+  },
+  "safety": {
+    "allow_active_scan": false,
+    "allow_heavy_load": false,
+    "max_virtual_users": 25,
+    "request_timeout_seconds": 15,
+    "max_pages_to_crawl": 40
+  },
+  "tools": {
+    "zap_url": "http://localhost:8081",
+    "zap_container": "audit-zap",
+    "prometheus_url": "http://localhost:9091",
+    "grafana_url": "http://localhost:3001",
+    "pyroscope_url": "http://localhost:4040",
+    "loki_url": "http://localhost:3100",
+    "tempo_url": "http://localhost:3200"
+  },
+  "performance": {
+    "stages_vus": [1, 5, 10, 25],
+    "duration_per_stage": "20s"
+  }
+}

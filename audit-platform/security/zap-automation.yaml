@@ -1,0 +1,28 @@
+env:
+  contexts:
+    - name: bayan-local
+      urls:
+        - http://localhost:3000
+      includePaths:
+        - http://localhost:3000.*
+  parameters:
+    failOnError: false
+    progressToStdout: true
+jobs:
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+      scanOnlyInScope: true
+  - type: spider
+    parameters:
+      context: bayan-local
+      maxDuration: 3
+      maxDepth: 4
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk
+      reportFile: zap-automation.json

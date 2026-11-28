@@ -1,0 +1,15 @@
+{
+  "name": "bayan-audit-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser automation + MCP tooling for the Bayan autonomous audit platform",
+  "scripts": {
+    "playwright:install": "playwright install chromium",
+    "mcp:playwright": "npx -y @playwright/mcp@latest",
+    "test:browser": "playwright test -c playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.52.0",
+    "@playwright/mcp": "0.0.34"
+  }
+}

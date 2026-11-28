@@ -1,0 +1,14 @@
+node_modules/
+.tools/
+.venv/
+__pycache__/
+*.pyc
+.env.audit
+logs/
+raw/
+screenshots/
+data/
+dashboards/data.js
+test-results/
+playwright-report/
+.playwright-mcp/
